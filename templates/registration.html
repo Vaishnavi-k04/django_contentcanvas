@@ -1,0 +1,15 @@
+{% extends "home.html" %}
+{% block content %}
+
+
+{% load crispy_forms_tags %}
+<h1 style='text-align:center; '>Registeration Page</h1>
+<form action="{% url 'register' %}" method="POST" style='width: 400px; margin: auto;'>
+    {% csrf_token %}
+    {{register_form | crispy}}
+    <button style='margin-left:157px;'>Submit</button>
+</form>
+
+
+
+{% endblock content %}

@@ -1,0 +1,32 @@
+{% extends "home.html" %}
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Category</title>
+  </head>
+  <body>
+    {% block content %}
+    <h3 style="margin-bottom: 40px; text-transform: capitalize">
+      category -> {{name}}</span>
+    </h3>  
+    {% if data %} 
+    {% for i in data %}  
+
+    <div class="col-md-8 blog-main">
+      <div class="blog-post">
+        <h3 class="">{{i.title}}</h3>
+        <p class="blog-post-meta">
+          {{i.updated_at}} by <a href="#">{{i.author}}</a>
+        </p>
+        <p>{{i.summary | truncatewords:50}}</p>
+      </div>
+    </div>
+
+    {% endfor %} 
+    {% else %}
+    <h1>🗑 No Articles...........</h1>
+    {% endif %} {% endblock content %}
+  </body>
+</html>
